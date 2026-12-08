@@ -77,5 +77,45 @@ class PruebasCLI(unittest.TestCase):
         self.assertIn("$30.00", resultados[1])
 
 
+class PruebasCLISprint3(unittest.TestCase):
+    def test_desglose_con_descuento(self):
+        codigo, texto = ejecutar("ejemplos/validos/centro_basico.park", "--minutos", "180", "--cliente", "ESTUDIANTE")
+        self.assertEqual(codigo, 0)
+        for linea in ("Cliente: ESTUDIANTE", "Costo base: $60.00", "Descuento (20%): $12.00", "Total: $48.00"):
+            self.assertIn(linea, texto)
+
+    def test_cliente_por_defecto_es_general(self):
+        _, texto = ejecutar("ejemplos/validos/centro_basico.park", "--minutos", "180")
+        self.assertIn("Cliente: GENERAL", texto)
+        self.assertIn("Descuento (0%): $0.00", texto)
+
+    def test_vehiculo_restringido_muestra_acceso_no_autorizado(self):
+        codigo, texto = ejecutar("ejemplos/validos/completo.park", "--minutos", "60", "--vehiculo", "CAMION")
+        self.assertEqual(codigo, 0)
+        self.assertIn("Acceso no autorizado", texto)
+        self.assertNotIn("Total", texto)
+
+    def test_horario_se_muestra_sin_cambiar_el_cobro(self):
+        _, texto = ejecutar("ejemplos/validos/completo.park", "--minutos", "180")
+        self.assertIn("Horario: 07:00 a 21:00", texto)
+        self.assertIn("Total: $60.00", texto)
+
+    def test_vehiculo_desconocido_da_error_claro(self):
+        codigo, texto = ejecutar("ejemplos/validos/completo.park", "--minutos", "60", "--vehiculo", "BICI")
+        self.assertEqual(codigo, 1)
+        self.assertIn("Vehículo BICI no reconocido", texto)
+
+    def test_cliente_en_minusculas_da_error(self):
+        codigo, texto = ejecutar("ejemplos/validos/centro_basico.park", "--minutos", "60", "--cliente", "estudiante")
+        self.assertEqual(codigo, 1)
+        self.assertIn("Cliente estudiante inválido", texto)
+
+    def test_errores_del_archivo_y_de_la_duracion_juntos(self):
+        codigo, texto = ejecutar("ejemplos/invalidos/08_maximo_cero.park", "--minutos", "abc")
+        self.assertEqual(codigo, 1)
+        self.assertIn("MAXIMO_DIARIO debe ser un número mayor que cero", texto)
+        self.assertIn("Duración inválida", texto)
+
+
 if __name__ == "__main__":
     unittest.main()
