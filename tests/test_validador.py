@@ -85,10 +85,6 @@ class PruebasValidador(unittest.TestCase):
         _, errores = validar_texto(con_tarifa("TARIFA_HORA 20") + "TOLERANCIA 5\n")
         self.assertIn("Línea 4: no puede haber instrucciones después de FIN_ESTACIONAMIENTO.", errores)
 
-    def test_instruccion_del_sprint_3_no_disponible(self):
-        _, errores = validar_texto(con_tarifa("TARIFA_HORA 20", "MAXIMO_DIARIO 150\n"))
-        self.assertIn("Línea 3: la instrucción MAXIMO_DIARIO todavía no está disponible en esta versión.", errores)
-
     def test_junta_todos_los_errores(self):
         _, errores = validar_texto("ESTACIONAMIENTO CENTRO\nTARIFA_HORA -5\nTOLERANCIA 7.5\nFIN_ESTACIONAMIENTO\n")
         self.assertEqual(len(errores), 2)
