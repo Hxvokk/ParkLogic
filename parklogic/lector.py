@@ -18,7 +18,7 @@ class ArchivoIlegible(Exception):
 def leer_archivo(ruta):
     """Lee un archivo .park y devuelve la lista de instrucciones."""
     try:
-        with open(ruta, encoding="utf-8") as f:
+        with open(ruta, encoding="utf-8-sig") as f:  # utf-8-sig ignora la marca BOM de Windows
             texto = f.read()
     except (FileNotFoundError, IsADirectoryError):
         raise ArchivoNoEncontrado(ruta)
