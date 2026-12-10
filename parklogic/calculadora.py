@@ -1,9 +1,13 @@
-"""Motor de cálculo: cobro básico y tolerancia.
+"""Motor de cálculo: cobro básico, tolerancia, máximo, descuento y desglose.
 
-Historias: HU-04 (duración de la estancia) y TECH-03 (motor de cálculo).
+Historias: HU-04 (duración), TECH-03 (motor de cálculo), HU-07 (descuentos),
+HU-08 (máximo diario), HU-10 (desglose), HU-11 (tarifas por vehículo) y
+HU-12 (restricciones).
 Se usa Decimal y no float para no tener errores de redondeo con dinero.
 """
 from decimal import Decimal, ROUND_HALF_UP
+
+from parklogic.modelo import Cobro
 
 DURACION_MAXIMA = 1440
 MENSAJE_DURACION = "Duración inválida: debe estar entre 0 y 1440 minutos."
@@ -23,17 +27,45 @@ def convertir_duracion(texto):
     return minutos
 
 
-def calcular_costo_base(estacionamiento, minutos):
-    """Calcula el costo base de una estancia.
+def redondear(importe):
+    """Redondea a dos decimales, la mitad hacia arriba."""
+    return importe.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def calcular_costo_base(estacionamiento, minutos, tarifa=None):
+    """Calcula el costo base de una estancia, sin máximo ni descuento.
 
     1. Si los minutos son menores o iguales a la tolerancia, cuesta 0.
     2. Si se pasa, se cobra desde el minuto 0 y cada hora iniciada cuenta completa.
+    Si no se da una tarifa, se usa TARIFA_HORA.
     """
+    if tarifa is None:
+        tarifa = estacionamiento.tarifa_hora
     if minutos <= estacionamiento.tolerancia:
         return Decimal("0.00")
     horas = -(-minutos // 60)  # redondeo hacia arriba
-    costo = horas * estacionamiento.tarifa_hora
-    return costo.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return redondear(horas * tarifa)
+
+
+def calcular_cobro(estacionamiento, consulta):
+    """Aplica las reglas en el orden de la semántica y devuelve el desglose.
+
+    Restricción, tarifa, tolerancia, costo base, máximo, descuento y total.
+    """
+    if consulta.vehiculo in estacionamiento.restricciones:
+        return Cobro(autorizado=False)
+
+    tarifa = estacionamiento.tarifas_vehiculo.get(consulta.vehiculo, estacionamiento.tarifa_hora)
+    costo_base = calcular_costo_base(estacionamiento, consulta.minutos, tarifa)
+
+    # El máximo se aplica antes del descuento.
+    if estacionamiento.maximo_diario is not None:
+        costo_base = min(costo_base, redondear(estacionamiento.maximo_diario))
+
+    porcentaje = estacionamiento.descuentos.get(consulta.cliente, Decimal("0"))
+    descuento = redondear(costo_base * porcentaje / 100)
+    total = costo_base - descuento
+    return Cobro(True, tarifa, costo_base, porcentaje, descuento, total)
 
 
 def formato_pesos(importe):
