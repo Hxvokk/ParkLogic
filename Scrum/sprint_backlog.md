@@ -1,16 +1,16 @@
-# Sprint Backlog del Sprint 2
+# Sprint Backlog del Sprint 3
 
 | Tarea | Descripción | Historia | Responsable | Estado |
 |---|---|---|---|---|
-| T1 | Definir el modelo del estacionamiento (nombre, tarifa y tolerancia) | HU-01, HU-02 | Eduardo | Hecho |
-| T2 | Escribir las pruebas del lector y del validador | TECH-04 | Eduardo | Hecho |
-| T3 | Escribir las pruebas del cálculo y del programa completo | TECH-04 | Eduardo | Hecho |
-| T4 | Programar el lector que separa cada línea en instrucción y valores, con su número de línea | TECH-01 | Orlando | Hecho |
-| T5 | Leer el archivo desde una ruta y controlar el archivo que no existe | HU-05 | Orlando | Hecho |
-| T6 | Armar el programa de consola y los ejemplos con y sin tolerancia | HU-03, HU-05 | Orlando | Hecho |
-| T7 | Validar la estructura (inicio, fin, instrucciones repetidas o después del fin) | TECH-02 | Edgar | Hecho |
-| T8 | Validar los valores de TARIFA_HORA y TOLERANCIA | TECH-02 | Edgar | Hecho |
-| T9 | Redactar los mensajes de error con el número de línea | HU-06 | Edgar | Hecho |
-| T10 | Validar y convertir la duración de la estancia (0 a 1440 minutos) | HU-04 | Abisaid | Hecho |
-| T11 | Calcular las horas cobradas y el costo base | TECH-03 | Abisaid | Hecho |
-| T12 | Aplicar la tolerancia al cálculo | TECH-03 | Abisaid | Hecho |
+| T13 | Ampliar el modelo: máximo, descuentos, horario, tarifas por vehículo, restricciones, consulta y desglose | HU-07, HU-08 | Eduardo | Hecho |
+| T14 | Escribir las pruebas del validador ampliado y del cobro con descuento | TECH-04 | Eduardo | Hecho |
+| T15 | Crear los casos válidos e inválidos con resultado esperado y su prueba automática | TECH-04 | Eduardo | Hecho |
+| T16 | Agregar --cliente y --vehiculo al programa y mostrar el desglose del cobro | HU-10 | Orlando | Hecho |
+| T17 | Crear los ejemplos inválidos nuevos y actualizar los README | HU-10 | Orlando | Hecho |
+| T18 | Escribir las pruebas del programa completo y preparar la validación con usuarios | TECH-04 | Orlando | Hecho |
+| T19 | Validar MAXIMO_DIARIO y DESCUENTO, con categorías y repetidos | HU-07, HU-08 | Edgar | Hecho |
+| T20 | Validar HORARIO, TARIFA_VEHICULO y RESTRINGIR | HU-09, HU-11, HU-12 | Edgar | Hecho |
+| T21 | Validar --cliente y --vehiculo y redactar los mensajes de error nuevos | HU-11 | Edgar | Hecho |
+| T22 | Aplicar el máximo diario al costo base | HU-08 | Abisaid | Hecho |
+| T23 | Calcular el descuento y el total | HU-07, TECH-03 | Abisaid | Hecho |
+| T24 | Usar la tarifa por vehículo y bloquear los vehículos restringidos | HU-11, HU-12 | Abisaid | Hecho |
